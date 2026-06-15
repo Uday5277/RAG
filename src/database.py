@@ -1,3 +1,5 @@
+from typing import List
+from langchain_core.documents import Document
 import chromadb
 from langchain_community.embeddings import HuggingFaceEmbeddings
 from langchain_community.vectorstores import Chroma
