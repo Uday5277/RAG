@@ -30,9 +30,11 @@ def main():
         if not user_query.strip():
             continue
             
-        relevant_chunks = db_manager.similarity_search(user_query, k=3)
+        broad_candidate_chunks = db_manager.similarity_search(user_query, k=10)
+
+        reranked_chunks = db_manager.rerank_documents(user_query, broad_candidate_chunks, top_n=3)
         
-        answer = generator.generate_answer(user_query, relevant_chunks)
+        answer = generator.generate_answer(user_query, reranked_chunks)
         
         print("\n================== AI RESPONDS ==================")
         print(answer)
