@@ -10,7 +10,8 @@ class DocumentPipeline:
         self.splitter = RecursiveCharacterTextSplitter(
             chunk_size = chunk_size,
             chunk_overlap = chunk_overlap,
-            separators=["\n\n","\n"," ",""]
+            separators=["\n\n","\n"," ","",". "],
+            length_function=len
         )
 
     def load_and_chunk_pdf(self,file_path:str) -> List[Document]:
