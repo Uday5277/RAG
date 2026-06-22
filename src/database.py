@@ -15,8 +15,8 @@ class VectorStorageManager:
             model_kwargs={'device': 'cpu'},
             encode_kwargs={'normalize_embeddings': True}
         )
-        print("Initializing local FlashRank Reranker (ms-marco-MiniLM-L-6-v2)...")
-        self.ranker = Ranker()
+        print("Initializing local FlashRank Reranker (ms-marco-MiniLM-L-12-v2)...")
+        self.ranker = Ranker(model_name="ms-marco-MiniLM-L-12-v2", cache_dir="data/models")
         self.vector_store = None
     
     def rerank_documents(self, query: str, documents: List[Document], top_n: int = 3) -> List[Document]:
@@ -35,17 +35,14 @@ class VectorStorageManager:
                 "meta": doc.metadata
             })
             
-        # Create the formal rerank request object
         rank_request = RerankRequest(query=query, passages=passages)
         
-        # Execute the mathematical cross-encoder re-scoring
         rerank_results = self.ranker.rerank(rank_request)
         
-        # Re-map the sorted results back into standard LangChain Document objects
+   
         final_reranked_docs = []
-        # Take only up to top_n results
+     
         for result in rerank_results[:top_n]:
-            # Reconstruct the Document object matching our pipeline contract
             new_doc = Document(
                 page_content=result["text"],
                 metadata=result["meta"]
